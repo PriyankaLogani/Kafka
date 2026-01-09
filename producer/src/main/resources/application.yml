@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: producer
+  cloud:
+    function:
+      definition: sendRiderLocation;sendRiderStatus
+    Stream:
+      function:
+        definition: sendRiderLocation
+      bindings:
+        sendRiderLocation-out-0:
+          destination: my-topic
+          content-type: application/json
+        sendRiderStatus-out-0:
+          destination: my-new-topic
+          content-type: text/plain
+      poller:
+        fixed-delay: 10000
+
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#      properties:
+#        spring.json.add.type.headers: false //to disable type header(What Java class did this object belong to?).
+#  cloud:
+#    function:
+#      definition: uppercase
+#      function.web.path: /uppercase //exposing the function at this end-point.
+
